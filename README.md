@@ -26,6 +26,8 @@ gmdfm verify
 gmdfm predict examples/series.json
 ```
 
+To build the offline demo from this checkout, run `python demo/build.py` and open `dist/GMDFM-Lab.html` in a browser. For a [prebuilt download](https://github.com/FonaTech/GMDFM/releases/tag/v0.2.0), compare the file's SHA-256 digest with the [published checksums](releases/v0.2.0.sha256).
+
 In Python, reuse the same model for a sequence of measurements and a text prefix.
 
 ```python
