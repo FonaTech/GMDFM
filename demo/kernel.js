@@ -8,14 +8,18 @@ function makeKernel(spec) {
     F = Float32Array,
     exp = Math.exp,
     sqrt = Math.sqrt;
-  const weights = Object.create(null),
-    bytes = atob(spec.f32),
-    storage = new Uint8Array(bytes.length);
-  for (let i = 0; i < bytes.length; i++) storage[i] = bytes.charCodeAt(i);
+  const weights = Object.create(null);
+  let buffer = spec.buffer;
+  if (!buffer) {
+    const bytes = atob(spec.f32);
+    const storage = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) storage[i] = bytes.charCodeAt(i);
+    buffer = storage.buffer;
+  }
   if (new Uint8Array(new Uint32Array([1]).buffer)[0] !== 1)
     throw Error("A little-endian device is required");
   for (const [k, [offset, n]] of Object.entries(spec.entries))
-    weights[k] = new F(storage.buffer, 4 * offset, n);
+    weights[k] = new F(buffer, 4 * offset, n);
   const W = weights;
   const vec = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
   const sig = (x) => 1 / (1 + exp(-x)),

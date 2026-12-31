@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src ##CONNECT##; base-uri 'none'; form-action 'none'">
 <title>GMDFM · Forecast lab</title>
+<meta name="description" content="Run GMDFM in your browser. Compare five forecasting models on time series, physics, text and roll-call votes.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2300685f'/%3E%3Cpath d='M5 28C17 28 13 11 25 11H29M5 13C16 13 15 28 25 28H29' stroke='white' fill='none' stroke-width='3'/%3E%3Ccircle cx='32' cy='20' r='3' fill='%23ff914d'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style>
 </head>
 <body>
 <header>
 <div class="bar">
 <div class="brand"><svg width="41" height="34" viewBox="0 0 41 34" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M2 27C14 27 11 7 23 7h8"/><path d="M2 19C14 19 11 27 23 27h8"/><path d="M2 11C14 11 11 17 23 17h5" opacity=".6"/></g><circle cx="36" cy="17" r="3.6" fill="#ed6937"/></svg>GMDFM<span>Forecast lab</span></div>
-<div class="local"><i></i>Offline inference</div>
+<div class="utility"><span class="local"><i></i>##MODE##</span>
+<a href="https://github.com/FonaTech/GMDFM" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
 </div>
 </header>
 <main>
@@ -26,7 +30,12 @@
 </section>
 <section class="result" aria-live="polite" aria-atomic="false">
 <div class="heading"><div><div class="eyebrow" id="scope"></div><h1 id="title">Forecast the next 12 steps</h1></div>
-<div class="channel"><label for="channel">Channel</label><select id="channel"></select></div></div>
+<div class="channel" hidden><label for="channel">Channel</label><select id="channel"></select></div></div>
+<div id="loading" hidden>
+<progress aria-label="Loading model"></progress>
+<p id="loading-message"></p>
+<span>Predictions run on this device. Your input stays in the browser.</span>
+</div>
 <div class="layout">
 <div class="plot"><div id="legend"></div><div id="chart"></div><div id="caption"></div></div>
 <div id="readout"></div>
@@ -36,7 +45,7 @@
 <div class="edit"><div><label id="input-label" for="history">Input history</label> <span id="source"></span></div>
 <div class="tools"><button id="reset">Reset example</button><button id="run">Run prediction <span aria-hidden="true">→</span></button></div></div>
 <div id="hint"></div>
-<textarea id="history" rows="4" spellcheck="false" aria-describedby="hint" aria-label="Input history"></textarea>
+<textarea id="history" rows="4" autocomplete="off" spellcheck="false" aria-describedby="hint" aria-label="Input history"></textarea>
 <div id="status" role="status"></div>
 </section>
 <footer><span>GMDFM 0.2.0 <b>·</b> Seed 17 <b>·</b> <span id="identity"></span></span><div><button id="save" disabled>Save output</button> <b>·</b> <button id="about">About &amp; license</button></div></footer>
@@ -47,7 +56,7 @@
 <p>GMDFM stands for General-Purpose Multimodal Dynamics Foundation Model. Each training policy produces a separate checkpoint. The same checkpoint serves every tab until you choose another policy.</p>
 <p>The Joint Embedding Predictive Architecture (JEPA) adds a training signal for future representations. The direct baseline uses supervised prediction alone. The adaptive and learned variants change the weight of this signal during training.</p>
 <p>These examples use simulated histories and original text. Treat the estimates as research outputs. The vote score does not account for procedural rules. The displayed quantiles have no coverage guarantee.</p>
-<p>This file runs locally. Input stays in the current session. The full Python package adds spatial fields, historical cutoffs and training.</p>
+<p>The browser runs each prediction locally and keeps your input in the current session. The full Python package adds spatial fields, historical cutoffs and training.</p>
 <details><summary>Apache License 2.0</summary><pre>##LICENSE##</pre></details>
 </dialog>
 <noscript>Enable JavaScript to run the included model.</noscript>

@@ -44,6 +44,7 @@ button:disabled {
 button:hover:not(:disabled) {
   color: var(--teal);
 }
+a:focus-visible,
 button:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
@@ -75,6 +76,7 @@ main {
 }
 .bar,
 .brand,
+.utility,
 .local,
 .navigation,
 nav,
@@ -117,6 +119,20 @@ footer {
   font-weight: 450;
   color: var(--muted);
   letter-spacing: -0.35px;
+}
+.utility {
+  gap: 22px;
+}
+.utility a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 0;
+}
+.utility a:hover {
+  text-decoration: underline;
 }
 .local {
   font-size: 13px;
@@ -168,6 +184,27 @@ nav button[aria-pressed="true"] {
   color: var(--muted);
   font-size: 14px;
 }
+#loading:not([hidden]) {
+  min-height: 308px;
+  padding: 45px 0;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+#loading progress {
+  accent-color: var(--teal);
+  width: min(228px, 80%);
+}
+#loading p {
+  color: var(--ink);
+  margin: 12px 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+#loading:not([hidden]) + .layout,
 .channel[hidden] {
   display: none;
 }
@@ -502,10 +539,7 @@ summary {
     width: 32px;
   }
   .local {
-    font-size: 0;
-  }
-  .local i {
-    margin-right: 6px;
+    display: none;
   }
   textarea {
     font-size: 14px;
@@ -515,6 +549,12 @@ summary {
   }
 }
 @media (max-width: 460px) {
+  .brand {
+    gap: 7px;
+  }
+  .utility a {
+    font-size: 13px;
+  }
   nav button svg {
     display: none;
   }

@@ -8,11 +8,11 @@
 
 GMDFM is a small research model for forecasting across text, time series, roll-call votes and physical trajectories. We trained one causal Transformer on all four tasks, with separate interfaces for the different inputs and outputs. You can switch tasks between calls while keeping the same 668,160 shared parameters in memory.
 
-[**Download the offline forecast lab**](https://github.com/FonaTech/GMDFM/releases/download/v0.2.0/GMDFM-Lab.html) · [Python examples](examples/quickstart.py) · [Model card](docs/model-card.md) · [Benchmark results](benchmarks/README.md)
+[**Try the live forecast lab →**](https://fonatech.github.io/GMDFM/) · [Download the offline lab](https://github.com/FonaTech/GMDFM/releases/download/v0.2.0/GMDFM-Lab.html) · [Python examples](examples/quickstart.py) · [Model card](docs/model-card.md) · [Benchmark results](benchmarks/README.md)
 
-Open the downloaded HTML file in a browser to try all five training policies on the same history. Change the observations, run the model and move the slider to inspect each forecast step. The HTML file contains the weights and runs every prediction locally without sending your history to a server.
+The live demo opens with a 12-step forecast that you can explore without an account or installation. Edit the history, select **Run prediction** and drag the slider to inspect each step. Switch the training policy to compare five models on the same input. Your browser loads each model on demand and runs predictions locally without uploading your observations.
 
-[![GMDFM forecast lab showing simulated history in teal and a 12-step model forecast in orange](demo/preview.png)](https://github.com/FonaTech/GMDFM/releases/tag/v0.2.0)
+[![GMDFM forecast lab showing simulated history in teal and a 12-step model forecast in orange](demo/preview.png)](https://fonatech.github.io/GMDFM/)
 
 ## Run a forecast
 

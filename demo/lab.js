@@ -9,6 +9,8 @@ const chart = byId("chart");
 const channel = byId("channel");
 const drafts = new Map();
 const engines = new Map();
+const pending = new Map();
+let predictionId = 0;
 const names = {
   series: "Time series",
   physics: "Physical trajectory",
@@ -371,17 +373,59 @@ function status(message, error = false) {
   byId("status").className = error ? "error" : "";
   byId("status").textContent = message;
 }
-function predict() {
-  const id = policy.value;
-  byId("save").disabled = true;
-  const start = performance.now();
+async function fetchKernel(id) {
+  const spec = weights[id];
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 45000);
   try {
+    const response = await fetch(spec.url, {
+      mode: "same-origin",
+      credentials: "omit",
+      integrity: spec.integrity,
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error("Model unavailable");
+    const buffer = await response.arrayBuffer();
+    if (buffer.byteLength !== spec.size) throw new Error("Incomplete model");
+    engines.set(id, makeKernel({ ...spec, buffer }));
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function predict() {
+  const current = ++predictionId;
+  const id = policy.value;
+  const spec = weights[id];
+  const loading = byId("loading");
+  answer = null;
+  byId("save").disabled = true;
+  try {
+    if (spec.url && !engines.has(id)) {
+      byId("scope").textContent = names[kind];
+      byId("title").textContent = "Loading model";
+      byId("identity").textContent = "";
+      byId("identity").title = "";
+      channel.parentElement.hidden = true;
+      byId("loading-message").textContent =
+        policy.selectedOptions[0].text + " · " + (spec.size / 1e6).toFixed(1) + " MB";
+      loading.hidden = false;
+      status("Loading model weights. You can edit the input while you wait.");
+      if (!pending.has(id)) {
+        pending.set(id, fetchKernel(id).finally(() => pending.delete(id)));
+      }
+      await pending.get(id);
+      // A different task or policy may have been selected during the download.
+      if (current !== predictionId) return;
+    }
+    loading.hidden = true;
+    const start = performance.now();
     const input = editor.value;
     request =
       kind === "text"
         ? { kind, text: input }
         : { kind, [kind === "event" ? "events" : "values"]: JSON.parse(input) };
-    if (!engines.has(id)) engines.set(id, makeKernel(weights[id]));
+    if (!engines.has(id)) engines.set(id, makeKernel(spec));
     const model = engines.get(id);
     answer = { ...model.predict(request), training_arm: id, seed: 17 };
     const prev = Number(channel.value) || 0;
@@ -414,19 +458,24 @@ function predict() {
         " ms. All computation stays on this device.",
     );
   } catch (err) {
+    if (current !== predictionId) return;
+    const unavailable = !loading.hidden;
+    loading.hidden = true;
     answer = null;
-    byId("title").textContent = "Check the input";
+    byId("save").disabled = true;
+    byId("title").textContent = unavailable ? "Model unavailable" : "Check the input";
     byId("scope").textContent = names[kind];
-    byId("source").textContent = "Custom input";
+    byId("source").textContent = editor.value === example() ? "Example" : "Custom input";
     byId("identity").textContent = "";
     byId("identity").title = "";
     channel.parentElement.hidden = true;
     chart.replaceChildren();
-    byId("readout").textContent =
-      "Edit the input or reset the example to try again.";
+    byId("readout").textContent = unavailable
+      ? "Check your connection and select Run prediction to retry."
+      : "Edit the input or reset the example to try again.";
     byId("caption").textContent = "";
     legend([]);
-    status(err.message, true);
+    status(unavailable ? "The model could not load. Your input is still here." : err.message, true);
   }
 }
 function switchKind(k) {
