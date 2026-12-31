@@ -1,0 +1,6 @@
+GMDFM
+Copyright 2026 FonaTech
+
+GMDFM includes the project's original software, documentation, examples
+and trained parameters. See docs/data.md for the provenance of upstream
+datasets. No third-party dataset is distributed in this package.

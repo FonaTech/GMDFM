@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "records": [
+    {
+      "kind": "text",
+      "system_id": "station",
+      "stream": "weather-log",
+      "role": "observation",
+      "record_id": "wind",
+      "observed_at": "2024-02-05T07:00:00Z",
+      "revision": 0,
+      "available_at": "2024-02-05T07:15:00Z",
+      "payload": {
+        "text": "Wind from the west"
+      }
+    },
+    {
+      "kind": "text",
+      "system_id": "station",
+      "stream": "weather-log",
+      "role": "observation",
+      "record_id": "wind",
+      "observed_at": "2024-02-05T07:00:00Z",
+      "revision": 1,
+      "available_at": "2024-02-05T09:30:00Z",
+      "payload": {
+        "text": "Wind from the northwest"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "kind": "text",
+      "system_id": "station",
+      "stream": "weather-log",
+      "as_of": "2024-02-05T08:00:00Z"
+    },
+    {
+      "kind": "text",
+      "system_id": "station",
+      "stream": "weather-log",
+      "as_of": "2024-02-05T10:00:00Z"
+    }
+  ]
+}

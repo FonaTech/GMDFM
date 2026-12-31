@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use GMDFM in your research, please cite this software and report the checkpoint ID."
+type: software
+title: "GMDFM: General-Purpose Multimodal Dynamics Foundation Model"
+authors:
+  - name: FonaTech
+    website: https://github.com/FonaTech
+repository-code: https://github.com/FonaTech/GMDFM
+version: 0.2.0
+license: Apache-2.0
+keywords:
+  - forecasting
+  - multimodal learning
+  - dynamical systems
+  - representation learning

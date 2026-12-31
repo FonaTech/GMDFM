@@ -1,0 +1,13 @@
+{
+  "spec": {
+    "arm": "full",
+    "seed": 109,
+    "steps": 600,
+    "source": "dc",
+    "core": "0f5971aca11ffb5138145c85340b499039a8abf921b72aedbe5f11a002505078",
+    "language": "0f5971aca11ffb5138145c85340b499039a8abf921b72aedbe5f11a002505078"
+  },
+  "windows": 12391,
+  "params": 17088,
+  "adapter_sha256": "33fef485c6a4013e71a6a13c49f726f91e76fadedf7a39b9029fda46fa96f2cb"
+}

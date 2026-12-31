@@ -1,0 +1,325 @@
+{
+  "kind": "event",
+  "events": [
+    {
+      "share": 0.55,
+      "gap_days": 0,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.7161,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.8223,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.8303,
+      "gap_days": 3,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.7372,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.5765,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.4063,
+      "gap_days": 2,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.2879,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.2641,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.3433,
+      "gap_days": 1,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.4972,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.6701,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.7996,
+      "gap_days": 0,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.8392,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.7744,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.6287,
+      "gap_days": 3,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.4546,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.3149,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.26,
+      "gap_days": 2,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.3097,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.4461,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.62,
+      "gap_days": 1,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.7686,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.8383,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.8041,
+      "gap_days": 0,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.6782,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.5061,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.3498,
+      "gap_days": 3,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.2657,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.2842,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.3985,
+      "gap_days": 2,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.5675,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.7302,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.8279,
+      "gap_days": 1,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.8253,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.7235,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.559,
+      "gap_days": 0,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.3914,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.2809,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.2675,
+      "gap_days": 3,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.356,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.5145,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.6858,
+      "gap_days": 2,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.8081,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.8373,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.7629,
+      "gap_days": 1,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.6117,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.4382,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.3051,
+      "gap_days": 0,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.2603,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.32,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.4627,
+      "gap_days": 3,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.6368,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.7797,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.8397,
+      "gap_days": 2,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.7952,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.6623,
+      "gap_days": 0,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.4888,
+      "gap_days": 1,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.3375,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.2628,
+      "gap_days": 3,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.2917,
+      "gap_days": 0,
+      "question": "On adoption"
+    },
+    {
+      "share": 0.4137,
+      "gap_days": 1,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.585,
+      "gap_days": 2,
+      "question": "On amendment"
+    },
+    {
+      "share": 0.7436,
+      "gap_days": 3,
+      "question": "On adoption"
+    }
+  ]
+}

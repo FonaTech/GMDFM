@@ -1,0 +1,10 @@
+{
+  "variant": "shared",
+  "seed": 137,
+  "parameters": 13108,
+  "base_weight_id": "8599d2800215b337795903d7c6bd221ba8875d4ce5c2d45092e7ce1cbf19c742",
+  "steps": 1800,
+  "batch": 24,
+  "lr": 0.002,
+  "sha256": "540ae92e00483108675238998c9e37c8647f84931770646c7e4b0b07baf01177"
+}

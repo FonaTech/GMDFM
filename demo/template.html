@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>GMDFM · Forecast lab</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<div class="brand"><svg width="41" height="34" viewBox="0 0 41 34" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M2 27C14 27 11 7 23 7h8"/><path d="M2 19C14 19 11 27 23 27h8"/><path d="M2 11C14 11 11 17 23 17h5" opacity=".6"/></g><circle cx="36" cy="17" r="3.6" fill="#ed6937"/></svg>GMDFM<span>Forecast lab</span></div>
+<div class="local"><i></i>Offline inference</div>
+</div>
+</header>
+<main>
+<section class="navigation">
+<nav aria-label="Choose input">
+<button data-kind="series" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 15 5-6 5 6 6-10 4 3"/></svg>Time series</button>
+<button data-kind="physics" aria-pressed="false"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)"/></svg>Physics</button>
+<button data-kind="text" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h12M4 19h9"/></svg>Text</button>
+<button data-kind="event" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m6 9 4 4 7-8m2 7v8H4v-8"/></svg>Votes</button>
+</nav>
+<label class="picker">Training policy<select id="policy"><option value="direct">Direct</option><option value="fixed">Fixed JEPA</option><option value="auto">Adaptive JEPA</option><option value="learned">Learned controller</option><option value="consensus">Consensus</option></select></label>
+</section>
+<section class="result" aria-live="polite" aria-atomic="false">
+<div class="heading"><div><div class="eyebrow" id="scope"></div><h1 id="title">Forecast the next 12 steps</h1></div>
+<div class="channel"><label for="channel">Channel</label><select id="channel"></select></div></div>
+<div class="layout">
+<div class="plot"><div id="legend"></div><div id="chart"></div><div id="caption"></div></div>
+<div id="readout"></div>
+</div>
+</section>
+<section class="input">
+<div class="edit"><div><label id="input-label" for="history">Input history</label> <span id="source"></span></div>
+<div class="tools"><button id="reset">Reset example</button><button id="run">Run prediction <span aria-hidden="true">→</span></button></div></div>
+<div id="hint"></div>
+<textarea id="history" rows="4" spellcheck="false" aria-describedby="hint" aria-label="Input history"></textarea>
+<div id="status" role="status"></div>
+</section>
+<footer><span>GMDFM 0.2.0 <b>·</b> Seed 17 <b>·</b> <span id="identity"></span></span><div><button id="save" disabled>Save output</button> <b>·</b> <button id="about">About &amp; license</button></div></footer>
+</main>
+<dialog id="info">
+<form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2>About this model</h2>
+<p>GMDFM stands for General-Purpose Multimodal Dynamics Foundation Model. Each training policy produces a separate checkpoint. The same checkpoint serves every tab until you choose another policy.</p>
+<p>The Joint Embedding Predictive Architecture (JEPA) adds a training signal for future representations. The direct baseline uses supervised prediction alone. The adaptive and learned variants change the weight of this signal during training.</p>
+<p>These examples use simulated histories and original text. Treat the estimates as research outputs. The vote score does not account for procedural rules. The displayed quantiles have no coverage guarantee.</p>
+<p>This file runs locally. Input stays in the current session. The full Python package adds spatial fields, historical cutoffs and training.</p>
+<details><summary>Apache License 2.0</summary><pre>##LICENSE##</pre></details>
+</dialog>
+<noscript>Enable JavaScript to run the included model.</noscript>
+<script id="examples" type="application/json">##EXAMPLES##</script>
+<script id="weights" type="application/json">##WEIGHTS##</script>
+<script>/*KERNEL*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

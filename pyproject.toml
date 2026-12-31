@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gmdfm"
+version = "0.2.0"
+description = "A shared causal Transformer for short-horizon forecasts across text, measurements, events and physical fields"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "FonaTech"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "torch>=2.2"]
+keywords = ["forecasting", "dynamics", "transformer", "multimodal", "jepa"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.15,<0.16", "build>=1.2"]
+
+[project.urls]
+Repository = "https://github.com/FonaTech/GMDFM"
+Documentation = "https://github.com/FonaTech/GMDFM/tree/main/docs"
+Issues = "https://github.com/FonaTech/GMDFM/issues"
+
+[project.scripts]
+gmdfm = "gmdfm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["gmdfm", "gmdfm.*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+gmdfm = ["checkpoints/*/*.json", "checkpoints/*/*.npz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

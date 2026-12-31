@@ -1,0 +1,87 @@
+{
+  "seed": 17,
+  "domains": "LNEP",
+  "steps": 4000,
+  "batch": {
+    "L": 24,
+    "N": 16,
+    "E": 4,
+    "P": 16
+  },
+  "loss_weight": {
+    "L": 0.6,
+    "N": 1.0,
+    "E": 0.28,
+    "P": 1.0
+  },
+  "model": {
+    "d": 128,
+    "depth": 4,
+    "heads": 4,
+    "drop": 0.07,
+    "basis": "scale"
+  },
+  "sizes": {
+    "total": 783549,
+    "common": 668160,
+    "interfaces": 115389,
+    "common_fraction": 0.8527354383707975
+  },
+  "weight_id": "e497cbf172ced9550be514f2769f7891da6551929365d585598a0a1d3fd5e733",
+  "policy": "auto",
+  "adaptive": {
+    "settings": {
+      "domains": "LNEP",
+      "policy": "auto",
+      "steps": 4000,
+      "seed": 17,
+      "every": 25,
+      "burn": 100,
+      "scale": 0.12,
+      "ceiling": 0.24,
+      "decay": 0.75,
+      "mix": 0.5,
+      "open_at": 0.15,
+      "close_at": 0.03,
+      "saturation": 0.75,
+      "floor": 0.001,
+      "balance": false
+    },
+    "weights": {
+      "L": {
+        "mean": 0.09179131447733915,
+        "active": 2150,
+        "disabled": 1850,
+        "stops": 11,
+        "restarts": 11,
+        "maximum": 0.24
+      },
+      "N": {
+        "mean": 0.1383469998541161,
+        "active": 3100,
+        "disabled": 900,
+        "stops": 7,
+        "restarts": 7,
+        "maximum": 0.24
+      },
+      "P": {
+        "mean": 0.16587351406270312,
+        "active": 3550,
+        "disabled": 450,
+        "stops": 4,
+        "restarts": 4,
+        "maximum": 0.24
+      },
+      "E": {
+        "mean": 0.06217445720047498,
+        "active": 1975,
+        "disabled": 2025,
+        "stops": 16,
+        "restarts": 15,
+        "maximum": 0.24
+      }
+    },
+    "active_steps": 4000,
+    "probes": 156
+  }
+}
